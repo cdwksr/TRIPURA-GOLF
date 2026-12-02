@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripura Golf Association</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#1B4D3E',
+                        accent: '#C5A059',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Styles */
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+        
+        /* Selection Color */
+        ::selection { background: #1B4D3E; color: white; }
+
+        /* Animation */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #1B4D3E; border-radius: 4px; }
+
+        /* Mobile Menu */
+        #mobile-menu-dropdown {
+            transform-origin: top;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        .menu-closed {
+            transform: scaleY(0);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .menu-open {
+            transform: scaleY(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* IMPROVED SLIDESHOW ANIMATION */
+        .slide-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 2s ease-in-out; 
+            z-index: 0;
+        }
+        .slide-image.active {
+            opacity: 1;
+        }
+        
+        /* Loading Spinner */
+        .loader {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #C5A059;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+    <header id="main-header" class="fixed w-full z-50 top-0 left-0 transition-all duration-300">
+        <div class="bg-[#1B4D3E] text-white text-[11px] font-medium tracking-wider border-b border-[#ffffff10]">
+            <div class="container mx-auto px-6 lg:px-12 h-10 flex justify-between items-center">
+                <div class="flex items-center gap-6 opacity-90">
+                    <span class="flex items-center gap-2"><i data-lucide="phone" class="w-3 h-3 text-[#C5A059]"></i> +91 8413024486 </span>
+                    <span class="hidden sm:flex items-center gap-2"><i data-lucide="mail" class="w-3 h-3 text-[#C5A059]"></i> info@tripuragolfassociation.com</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="hidden md:inline opacity-70">Reg. No. 9884/2025</span>
+                    <div class="h-3 w-px bg-white/20 hidden md:block"></div>
+                    <div class="flex gap-3">
+                        <a href="#" class="hover:text-[#C5A059] transition-colors"><i data-lucide="facebook" class="w-3.5 h-3.5"></i></a>
+                        <a href="#" class="hover:text-[#C5A059] transition-colors"><i data-lucide="twitter" class="w-3.5 h-3.5"></i></a>
+                        <a href="#" class="hover:text-[#C5A059] transition-colors"><i data-lucide="instagram" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav id="navbar" class="bg-white transition-all duration-300 h-24">
+            <div class="container mx-auto px-6 lg:px-12 h-full flex items-center justify-between">
+                
+                <div class="flex items-center gap-4 cursor-pointer group" onclick="scrollToSection('home')">
+                    <div class="relative">
+                        <div class="w-16 h-16 rounded-full border-2 border-[#1B4D3E] p-0.5 bg-white shadow-md group-hover:shadow-lg transition-all overflow-hidden">
+                            <img src="logo.jpg?v=2" 
+                                 alt="TGA Crest" 
+                                 class="w-full h-full object-cover rounded-full"
+                                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#1B4D3E] rounded-full flex items-center justify-center text-white font-serif text-xl font-bold\'>T</div>'">
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 bg-[#C5A059] text-white p-1 rounded-full border-2 border-white shadow-sm flex items-center justify-center">
+                            <i data-lucide="flag" class="w-2 h-2 fill-current"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span class="font-serif text-[#1B4D3E] font-bold text-xl leading-none tracking-tight">Tripura Golf Association </span>
+                        <span class="font-serif text-[#1B4D3E] text-[10px] tracking-wider font-bold mt-1">Affiliated by Indian Golf Union</span>
+                    </div>
+                </div>
+
+                <div class="hidden xl:flex items-center gap-1">
+                    <button onclick="scrollToSection('about')" class="nav-link px-5 py-2 text-sm font-bold text-slate-600 hover:text-[#1B4D3E] uppercase tracking-wider transition-all relative group overflow-hidden">
+                        <span class="relative z-10">About Us</span>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#C5A059] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </button>
+                    <button onclick="scrollToSection('committee')" class="nav-link px-5 py-2 text-sm font-bold text-slate-600 hover:text-[#1B4D3E] uppercase tracking-wider transition-all relative group overflow-hidden">
+                        <span class="relative z-10">Officials</span>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#C5A059] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </button>
+                    <button onclick="scrollToSection('membership')" class="nav-link px-5 py-2 text-sm font-bold text-slate-600 hover:text-[#1B4D3E] uppercase tracking-wider transition-all relative group overflow-hidden">
+                        <span class="relative z-10">Membership</span>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#C5A059] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="nav-link px-5 py-2 text-sm font-bold text-slate-600 hover:text-[#1B4D3E] uppercase tracking-wider transition-all relative group overflow-hidden">
+                        <span class="relative z-10">Contact</span>
+                        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#C5A059] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+                    </button>
+                </div>
+
+                <div class="hidden lg:flex items-center">
+                    <button onclick="scrollToSection('membership')" class="group relative px-6 py-3 bg-[#1B4D3E] overflow-hidden rounded-sm shadow-md hover:shadow-lg transition-all">
+                        <div class="absolute inset-0 w-0 bg-[#C5A059] transition-all duration-[250ms] ease-out group-hover:w-full"></div>
+                        <span class="relative text-white text-xs font-bold uppercase tracking-[0.15em] flex items-center gap-2 group-hover:text-[#1B4D3E]">
+                            Join TGA <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="xl:hidden flex items-center gap-4">
+                    <button id="mobile-menu-btn" class="p-2 text-[#1B4D3E] hover:bg-[#F3F8F5] rounded transition-colors border border-transparent hover:border-[#1B4D3E]/20">
+                        <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div id="mobile-menu-dropdown" class="absolute top-full left-0 w-full bg-white shadow-2xl border-t border-gray-100 menu-closed">
+             <div class="max-h-[80vh] overflow-y-auto">
+                <button onclick="scrollToSection('about'); toggleMenu()" class="w-full px-8 py-5 text-left font-bold text-sm uppercase tracking-wider border-b border-gray-50 text-slate-700 hover:bg-[#F3F8F5] hover:text-[#1B4D3E] hover:pl-10 transition-all flex justify-between group">About Us</button>
+                <button onclick="scrollToSection('committee'); toggleMenu()" class="w-full px-8 py-5 text-left font-bold text-sm uppercase tracking-wider border-b border-gray-50 text-slate-700 hover:bg-[#F3F8F5] hover:text-[#1B4D3E] hover:pl-10 transition-all flex justify-between group">Officials</button>
+                <button onclick="scrollToSection('membership'); toggleMenu()" class="w-full px-8 py-5 text-left font-bold text-sm uppercase tracking-wider border-b border-gray-50 text-slate-700 hover:bg-[#F3F8F5] hover:text-[#1B4D3E] hover:pl-10 transition-all flex justify-between group">Membership</button>
+                <button onclick="scrollToSection('contact'); toggleMenu()" class="w-full px-8 py-5 text-left font-bold text-sm uppercase tracking-wider border-b border-gray-50 text-slate-700 hover:bg-[#F3F8F5] hover:text-[#1B4D3E] hover:pl-10 transition-all flex justify-between group">Contact</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-[136px]">
+        
+        <section id="home" class="relative h-[85vh] min-h-[650px] flex items-center justify-center overflow-hidden bg-[#0a1a15]">
+            <div class="absolute inset-0 z-0 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?q=80&w=2070&auto=format&fit=crop" 
+                     alt="Golf Course" 
+                     loading="lazy"
+                     class="w-full h-full object-cover opacity-60">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0a1a15] via-transparent to-black/40"></div>
+            </div>
+
+            <div class="relative z-10 text-center text-white px-4 max-w-5xl mx-auto mt-8">
+                <div class="animate-fade-in-up flex flex-col items-center">
+                    <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-8 leading-[1.1] tracking-tight font-serif text-white drop-shadow-2xl">
+                        Tripura Golf <br class="hidden md:block"/> Association
+                    </h1>
+                    <div class="w-24 h-1 bg-[#C5A059] mb-8 shadow-glow"></div>
+                    <p class="text-lg md:text-xl mb-12 text-slate-200 font-light max-w-3xl mx-auto leading-relaxed">
+                       Affiliated by <span class="font-medium text-white border-b border-[#C5A059]/50">The Indian Golf Union</span>, Tripura Sports Council & Tripura Olympic Association
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-5 justify-center w-full sm:w-auto">
+                        <button onclick="scrollToSection('membership')" class="px-10 py-4 bg-[#1B4D3E] hover:bg-[#153e32] text-white text-xs font-bold uppercase tracking-[0.2em] transition-all shadow-lg hover:shadow-[#1B4D3E]/50 min-w-[240px] border border-[#1B4D3E] rounded-sm">
+                            Become a Member
+                        </button>
+                        <button onclick="scrollToSection('about')" class="px-10 py-4 bg-white/10 hover:bg-white hover:text-[#1B4D3E] backdrop-blur-md border border-white/30 text-white text-xs font-bold uppercase tracking-[0.2em] transition-all min-w-[240px] rounded-sm">
+                            Discover TGA
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-28 bg-white relative">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-16 items-start">
+                    
+                    <div class="lg:col-span-5 lg:sticky lg:top-40 relative z-10">
+                        <div class="inline-block mb-4">
+                             <span class="text-[#1B4D3E] font-bold text-xs uppercase tracking-[0.25em] border-b-2 border-[#C5A059] pb-2">Our Mandate</span>
+                        </div>
+                        <h2 class="text-4xl font-bold text-slate-900 mb-6 leading-tight font-serif">
+                            Setting the Standard for <span class="italic text-[#1B4D3E]">Golfing Excellence</span>
+                        </h2>
+                        <div class="text-slate-600 space-y-6 leading-relaxed text-lg">
+                            <p>The Tripura Golf Association (TGA) serves as the apex body for the sport of golf in the state. Established under the Societies Registration Act, our mandate is to regulate, promote, and develop golf at all levels.</p>
+                            <p>We are dedicated to creating a sustainable ecosystem for golf, fostering talent from the grassroots level, and bringing national recognition to our state's potential.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="flex flex-col gap-6">
+                            
+                            <div class="bg-[#1B4D3E] h-[300px] w-full relative overflow-hidden group shadow-xl rounded-sm">
+                                <div id="event-slideshow"></div>
+                                
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0a1a15]/50 to-transparent z-10 pointer-events-none"></div>
+
+                                <div class="absolute -right-10 -top-10 w-40 h-40 bg-[#C5A059] rounded-full opacity-20 z-20"></div>
+                            </div>
+
+                            <div class="bg-white p-6 border border-gray-100 shadow-md flex flex-col justify-between h-[300px] rounded-sm">
+                                <h3 class="text-lg font-bold font-serif text-slate-900 mb-2 flex items-center gap-2 border-b border-gray-100 pb-2">
+                                    <i data-lucide="newspaper" class="w-4 h-4 text-[#1B4D3E]"></i> News Bulletin
+                                </h3>
+                                
+                                <div class="space-y-3 overflow-y-auto pr-2 custom-scrollbar">
+                                    
+                                    <a href="https://hubnetwork.in/now-golf-makes-its-first-big-entry-in-tripura/" target="_blank" class="group block border-b border-gray-50 pb-2 last:border-0 hover:bg-slate-50 transition-colors p-1 rounded-sm">
+                                        <div class="flex justify-between items-start">
+                                            <p class="text-[#C5A059] text-[9px] font-bold uppercase tracking-widest mb-0.5">Hub Network</p>
+                                            <i data-lucide="external-link" class="w-3 h-3 text-slate-300 group-hover:text-[#1B4D3E]"></i>
+                                        </div>
+                                        <h4 class="font-bold text-xs text-slate-800 group-hover:text-[#1B4D3E] leading-snug">Now Golf makes its first big entry in Tripura</h4>
+                                    </a>
+
+                                    <a href="https://www.illustrateddailynews.com/sports/tripura-hosts-first-northeast-golf-tournament-cm-announces-international-standard-golf-course-850119" target="_blank" class="group block border-b border-gray-50 pb-2 last:border-0 hover:bg-slate-50 transition-colors p-1 rounded-sm">
+                                        <div class="flex justify-between items-start">
+                                            <p class="text-[#C5A059] text-[9px] font-bold uppercase tracking-widest mb-0.5">Illustrated Daily News</p>
+                                            <i data-lucide="external-link" class="w-3 h-3 text-slate-300 group-hover:text-[#1B4D3E]"></i>
+                                        </div>
+                                        <h4 class="font-bold text-xs text-slate-800 group-hover:text-[#1B4D3E] leading-snug">Tripura hosts first Northeast golf tournament</h4>
+                                    </a>
+
+                                    <a href="https://www.tripurastarnews.com/bsf-hosts-1st-national-golf-event-in-tripura/" target="_blank" class="group block border-b border-gray-50 pb-2 last:border-0 hover:bg-slate-50 transition-colors p-1 rounded-sm">
+                                        <div class="flex justify-between items-start">
+                                            <p class="text-[#C5A059] text-[9px] font-bold uppercase tracking-widest mb-0.5">Tripura Star News</p>
+                                            <i data-lucide="external-link" class="w-3 h-3 text-slate-300 group-hover:text-[#1B4D3E]"></i>
+                                        </div>
+                                        <h4 class="font-bold text-xs text-slate-800 group-hover:text-[#1B4D3E] leading-snug">BSF hosts 1st National Golf Event in Tripura</h4>
+                                    </a>
+
+                                    <a href="https://www.aninews.in/news/national/general-news/tripura-bsf-hosts-first-ever-national-open-golf-tournament-under-bharat-golf-mahotsava20251208013421?amp=1" target="_blank" class="group block border-b border-gray-50 pb-2 last:border-0 hover:bg-slate-50 transition-colors p-1 rounded-sm">
+                                        <div class="flex justify-between items-start">
+                                            <p class="text-[#C5A059] text-[9px] font-bold uppercase tracking-widest mb-0.5">ANI News</p>
+                                            <i data-lucide="external-link" class="w-3 h-3 text-slate-300 group-hover:text-[#1B4D3E]"></i>
+                                        </div>
+                                        <h4 class="font-bold text-xs text-slate-800 group-hover:text-[#1B4D3E] leading-snug">BSF hosts first-ever National Open Golf Tournament</h4>
+                                    </a>
+
+                                    <a href="https://www.tribuneindia.com/news/sports/bsf-hosts-first-national-golf-event-in-tripura/amp" target="_blank" class="group block border-b border-gray-50 pb-2 last:border-0 hover:bg-slate-50 transition-colors p-1 rounded-sm">
+                                        <div class="flex justify-between items-start">
+                                            <p class="text-[#C5A059] text-[9px] font-bold uppercase tracking-widest mb-0.5">The Tribune</p>
+                                            <i data-lucide="external-link" class="w-3 h-3 text-slate-300 group-hover:text-[#1B4D3E]"></i>
+                                        </div>
+                                        <h4 class="font-bold text-xs text-slate-800 group-hover:text-[#1B4D3E] leading-snug">BSF hosts first National Golf Event in Tripura</h4>
+                                    </a>
+
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="message" class="py-24 bg-[#0a1a15] text-white relative">
+            <div class="container mx-auto px-4 lg:px-8 relative z-10">
+                <div class="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-sm p-10 md:p-16 shadow-2xl rounded-sm">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl md:text-4xl font-serif font-bold mb-3 text-white">Message from the President</h2>
+                        <div class="w-24 h-1 bg-[#C5A059] mx-auto mt-6"></div>
+                    </div>
+                    <div class="text-slate-300 font-light leading-relaxed text-lg space-y-6 text-justify md:text-left font-serif">
+                        <p>It is with great pride and a deep sense of responsibility that I share this message as the President of the Tripura Golf Association (TGA). The reconstitution of TGA in July 2025 marks a significant milestone for our state. With the support of the Olympic Association of Tripura, the Tripura Sports Council, and our affiliation with the Indian Golf Union (IGU), we are entering a new era of structured growth and opportunity for golfers in Tripura.</p>
+                        <p>To me, golf is more like meditative — a sport that cultivates focus, discipline, patience, and inner balance. It offers not only competitive spirit but also personal transformation. Our mission is to make this beautiful sport accessible and inspiring for the people of Tripura, especially the youth.</p>
+                        <p>We are committed to developing infrastructure, introducing quality training programs, and organising regular tournaments to identify and nurture emerging talent. With IGU’s support, our players will now have pathways to national-level exposure and advancement.</p>
+                        <p>I believe that with collective effort and community participation, Tripura can build a vibrant and promising golfing culture. I warmly invite everyone—players, enthusiasts, and well-wishers—to join us in this exciting journey.</p>
+                        <p class="font-medium text-white italic pt-4">Together, let us shape the future of golf in Tripura.</p>
+                    </div>
+                    
+                    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center md:justify-end gap-6">
+                        <div class="w-24 h-24 rounded-full border-2 border-[#C5A059] p-1 bg-[#0a1a15] overflow-hidden shadow-lg order-1 md:order-2">
+                            <img src="president.jpg" 
+                                 alt="Mr. Devid Debbarma" 
+                                 class="w-full h-full object-cover rounded-full"
+                                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-[#1B4D3E] rounded-full flex items-center justify-center text-[#C5A059]\'><i data-lucide=\'user\' class=\'w-10 h-10\'></i></div>'">
+                        </div>
+                        
+                        <div class="text-center md:text-right order-2 md:order-1">
+                            <h4 class="font-bold text-white tracking-wider text-xl font-serif text-[#C5A059]">Mr. Devid Debbarma</h4>
+                            <p class="text-white uppercase tracking-widest text-xs font-bold mt-2">President</p>
+                            <p class="text-slate-400 text-[10px] uppercase tracking-widest mt-1">Tripura Golf Association (TGA)</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="committee" class="py-28 bg-slate-50">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl font-bold font-serif text-slate-900 mt-3 mb-6">Office Bearers</h2>
+                    <div class="w-16 h-0.5 bg-[#1B4D3E] mx-auto"></div>
+                </div>
+                <div id="committee-grid-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+                    </div>
+            </div>
+        </section>
+
+        <section id="membership" class="py-28 bg-[#1B4D3E] relative overflow-hidden">
+            <div class="container mx-auto px-4 md:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+                    
+                    <div class="text-white flex flex-col justify-center h-full sticky top-24">
+                        <h2 class="text-4xl md:text-6xl font-bold font-serif mb-6 leading-tight">Join TGA</h2>
+                        <p class="text-slate-300 mb-8 font-light text-lg">Become a part of the golfing legacy in Tripura.</p>
+                    </div>
+
+                    <div class="bg-white p-8 md:p-10 rounded-sm shadow-2xl">
+                        <h3 class="text-2xl font-bold text-[#1B4D3E] font-serif mb-6">Application Form</h3>
+                        
+                        <form action="https://api.web3forms.com/submit" method="POST" class="space-y-5" onsubmit="document.getElementById('loader').style.display='inline-block'">
+                            
+                            <input type="hidden" name="access_key" value="2353f385-8d8a-4823-990a-123f6650388a">
+                            <input type="hidden" name="subject" value="New Membership Application - TGA">
+                            <input type="hidden" name="from_name" value="TGA Website">
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">First Name <span class="text-red-500">*</span></label>
+                                    <input name="First Name" required type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]" placeholder="First Name">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Last Name <span class="text-red-500">*</span></label>
+                                    <input name="Last Name" required type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]" placeholder="Last Name">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Date of Birth <span class="text-red-500">*</span></label>
+                                    <input name="Date of Birth" required type="date" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E] text-slate-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Nationality <span class="text-red-500">*</span></label>
+                                    <input name="Nationality" required type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]" placeholder="e.g. Indian">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Father's Name <span class="text-red-500">*</span></label>
+                                <input name="Father Name" required type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Mother's Name <span class="text-red-500">*</span></label>
+                                <input name="Mother Name" required type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-[#1B4D3E] mb-2">Aadhar Card Number <span class="text-red-500">*</span></label>
+                                <input name="Aadhar Number" required type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]" placeholder="XXXX-XXXX-XXXX">
+                            </div>
+
+                            <div class="h-px bg-gray-200 my-4"></div>
+
+                            <p class="text-sm font-serif font-bold text-slate-900 italic">Occupation / Profession:</p>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Company Name</label>
+                                    <input name="Company" type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Designation</label>
+                                    <input name="Designation" type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Permanent Address <span class="text-red-500">*</span></label>
+                                <input name="Permanent Address" required type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Correspondence Address <span class="text-red-500">*</span></label>
+                                <input name="Correspondence Address" required type="text" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Contact No. <span class="text-red-500">*</span></label>
+                                    <input name="Contact Number" required type="tel" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Alternate Contact No.</label>
+                                    <input name="Alternate Contact" type="tel" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Your Email</label>
+                                <input name="email" type="email" class="w-full border border-gray-300 p-3 text-sm focus:outline-none focus:border-[#1B4D3E]">
+                            </div>
+
+                            <button type="submit" class="w-full bg-[#1B4D3E] text-white py-4 font-bold uppercase tracking-widest text-xs hover:bg-[#153e32] transition-colors flex items-center justify-center gap-2 mt-6">
+                                Submit Application <div id="loader" class="loader"></div> <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-28 bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl font-bold font-serif text-slate-900 mt-3 mb-6">Contact & Location</h2>
+                    <div class="w-16 h-0.5 bg-[#1B4D3E] mx-auto"></div>
+                </div>
+                <div class="grid lg:grid-cols-12 gap-8 bg-white shadow-2xl rounded-sm overflow-hidden">
+                    <div class="lg:col-span-4 bg-[#1B4D3E] text-white p-12 flex flex-col justify-center relative">
+                        <div class="relative z-10 space-y-8">
+                            <h3 class="text-2xl font-serif font-bold mb-8 text-[#C5A059]">Headquarters</h3>
+                            <p>Aitorma, Sentrum Mall,<br/>Shakuntala Road,<br/>Agartala - 799001</p>
+                            <p>+91 8413024486</p>
+                            <p>info@tripuragolfassociation.com</p>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-8 h-[400px] lg:h-auto bg-slate-100 relative">
+                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3649.030526732959!2d91.28043687595604!3d23.837803684946765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3753f40dc501e507%3A0x6b44743232675628!2sAitorma%20Sentrum%20Mall!5e0!3m2!1sen!2sin!4v1716900000000!5m2!1sen!2sin" 
+                                width="100%" height="100%" style="border:0;" loading="lazy"
+                                class="absolute inset-0 w-full h-full grayscale hover:grayscale-0 transition-all duration-300">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="bg-[#0a1a15] text-white pt-24 pb-8 border-t border-white/5">
+        <div class="container mx-auto px-4 lg:px-8">
+             <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-medium uppercase tracking-wide">
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                    <p>© 2025 Tripura Golf Association. All Rights Reserved.</p>
+                    <span class="hidden md:inline text-slate-600">|</span>
+                    <p>Designed & Developed by <a href="https://www.linkedin.com/in/khaswrangdebbarma" target="_blank" class="text-[#C5A059] hover:text-white transition-colors">Khaswrang Debbarma</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Mobile Menu Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuDropdown = document.getElementById('mobile-menu-dropdown');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                menuDropdown.classList.remove('menu-closed');
+                menuDropdown.classList.add('menu-open');
+                menuBtn.innerHTML = '<i data-lucide="x" class="w-7 h-7"></i>';
+            } else {
+                menuDropdown.classList.remove('menu-open');
+                menuDropdown.classList.add('menu-closed');
+                menuBtn.innerHTML = '<i data-lucide="menu" class="w-7 h-7"></i>';
+            }
+            lucide.createIcons();
+        }
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // 3. Smooth Scroll
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const headerOffset = 140; 
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+            }
+        }
+
+        // 4. Header Scroll Effect
+        const header = document.getElementById('navbar');
+        const mainHeader = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.remove('h-24');
+                header.classList.add('h-20');
+                mainHeader.classList.add('shadow-xl');
+            } else {
+                header.classList.remove('h-20');
+                header.classList.add('h-24');
+                mainHeader.classList.remove('shadow-xl');
+            }
+        });
+
+        // 5. Populate Office Bearers
+        const officeBearers = [
+            { id: 1, name: "Mr Devid Debbarma", post: "President", email: "president.tga@tripuragolfassociation.com", image: "president.jpg" },
+            { id: 2, name: "Dr Sanjib Kr Debbarma", post: "Vice-President" },
+            { id: 3, name: "Dr Biswendu Bhattacharjee", post: "Vice-President", email: "vp@tripuragolfassociation.com", image: "biswendu.jpg" },
+            { id: 4, name: "Dr Biplab Nath", post: "Vice-President" },
+            { id: 5, name: "Mr Sushanta DebBarma", post: "General Secretary", email: "gs@tripuragolfassociation.com", image: "generalsec.jpg" },
+            { id: 6, name: "Mr Asish Sen", post: "Joint Secretary" },
+            { id: 7, name: "Dr Sneha Debbarma", post: "Joint Secretary", email: "drsneha@tripuragolfassociation.com", image: "sneha.jpg" },
+            { id: 8, name: "Dr Sanjoy Kundu", post: "Treasurer" },
+            { id: 9, name: "Dr Jitendra Tripura", post: "Executive Member" },
+            { id: 10, name: "Dr Suman Chandra Das", post: "Executive Member" },
+            { id: 11, name: "Mr Shibaprasad Gosh", post: "Executive Member" },
+            { id: 12, name: "Mr BS Thoma Debbarma", post: "Executive Member" },
+            { id: 13, name: "Mr Angshuman Debbarma", post: "Executive Member" },
+            { id: 14, name: "Mr Rusel Sinha", post: "Executive Member" },
+            { id: 15, name: "Dr Amitava Baidya", post: "Executive Member" }
+        ];
+
+        const committeeContainer = document.getElementById('committee-grid-container');
+        
+        function toggleEmail(id) {
+            const emailDiv = document.getElementById(`email-${id}`);
+            if (emailDiv) emailDiv.classList.toggle('hidden');
+        }
+
+        officeBearers.forEach(member => {
+            const hasEmail = member.email ? true : false;
+            const cursorClass = hasEmail ? 'cursor-pointer hover:text-[#1B4D3E]' : '';
+            const clickHandler = hasEmail ? `onclick="toggleEmail(${member.id})"` : '';
+            const mailIcon = hasEmail ? `<i data-lucide="mail" class="w-3 h-3 text-[#C5A059] ml-2"></i>` : '';
+            
+            const emailHtml = hasEmail ? `
+                <div id="email-${member.id}" class="hidden mt-3 animate-fade-in-up">
+                    <a href="mailto:${member.email}" class="flex items-center gap-2 text-[#1B4D3E] text-xs font-bold hover:text-[#C5A059] transition-colors bg-[#F3F8F5] p-2 rounded-sm border border-[#1B4D3E]/20">
+                        <i data-lucide="send" class="w-3 h-3"></i> ${member.email}
+                    </a>
+                </div>` : '';
+
+            // Conditional Avatar logic: Image vs Icon
+            const avatarHtml = member.image 
+                ? `<div class="w-16 h-16 rounded-full border-2 border-slate-100 group-hover:border-[#1B4D3E] overflow-hidden shrink-0 transition-all duration-300">
+                       <img src="${member.image}" alt="${member.name}" class="w-full h-full object-cover">
+                   </div>`
+                : `<div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 group-hover:bg-[#1B4D3E] group-hover:text-[#C5A059] transition-all duration-300 shrink-0">
+                       <i data-lucide="users" class="w-6 h-6"></i>
+                   </div>`;
+
+            const card = `
+                <div class="bg-white p-8 border-l-4 border-transparent hover:border-[#1B4D3E] shadow-sm hover:shadow-xl transition-all duration-300 group hover:-translate-y-1 h-full flex flex-col justify-center">
+                    <div class="flex items-start gap-5">
+                        ${avatarHtml}
+                        <div class="w-full">
+                            <h3 class="text-lg font-bold font-serif text-slate-900 transition-colors flex items-center ${cursorClass}" ${clickHandler}>
+                                ${member.name} ${mailIcon}
+                            </h3>
+                            <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-1">${member.post}</p>
+                            ${emailHtml}
+                        </div>
+                    </div>
+                </div>`;
+            committeeContainer.innerHTML += card;
+        });
+        
+        lucide.createIcons();
+        
+        // 6. Slideshow Logic (Auto-Generate Images)
+        const slideshowContainer = document.getElementById('event-slideshow');
+        const totalImages = 25;
+        let imagesHtml = '';
+        
+        for (let i = 1; i <= totalImages; i++) {
+            const activeClass = i === 1 ? ' active' : '';
+            imagesHtml += `<img src="(${i}).jpg" class="slide-image${activeClass}" alt="Event Slide ${i}">`;
+        }
+        slideshowContainer.innerHTML = imagesHtml;
+
+        const slides = document.querySelectorAll('.slide-image');
+        let currentSlide = 0;
+
+        if (slides.length > 0) {
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
